@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Fin AI · Community</title>
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <script>
+      // No-FOUC theme: apply saved theme before first paint (default light · editorial).
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      // Skin: the Apple skin is the default since 2026-12-17 (redesign step 10).
+      // ?skin=classic (or ink / swiss / apple) sticks for this browser; ?skin=default clears it.
+      try {
+        var q = new URLSearchParams(location.search).get('skin');
+        if (q !== null) { if (q === 'classic' || q === 'ink' || q === 'swiss' || q === 'apple') localStorage.setItem('skin', q); else localStorage.removeItem('skin'); }
+        var sk = localStorage.getItem('skin') || 'apple';
+        if (sk === 'ink' || sk === 'swiss' || sk === 'apple') document.documentElement.setAttribute('data-skin', sk);
+      } catch (e) {}
+      // Apply saved locale to <html lang> before first paint so i18n picks it up.
+      try {
+        var lc = localStorage.getItem('locale');
+        if (lc !== 'en' && lc !== 'zh' && lc !== 'ja' && lc !== 'fr') {
+          var n = (navigator.language || 'en').toLowerCase();
+          lc = n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : n.indexOf('fr') === 0 ? 'fr' : 'en';
+        }
+        document.documentElement.setAttribute('lang', lc);
+      } catch (e) {
+        document.documentElement.setAttribute('lang', 'en');
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/_app/immutable/entry/start.CwwkD3P2.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/oXIoJijS.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/COZZR8_o.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C-a8tAxX.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/548egIP7.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CtkU2-7F.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B0XwC4Ot.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.royiER3F.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/2CCXGmVx.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CgLXCOCs.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/J0ty5XkF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/COQs6Btp.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B5VDCAJz.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.DB1ASnWE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CQ_Rp2ch.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BKLPGg88.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CKRM4Bzl.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C7YJlRmi.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/sbb1Drxh.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CSkUnppo.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DvXipseg.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/sZ4hJ7I3.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DBwpWEow.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BUELDrfE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D0L30UdE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Dv8TxxQp.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/eNSRaeef.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DlQKkfb4.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DkbjK9YK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BhDGwo_D.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Byh29eNf.js" rel="modulepreload">
+		<link href="/_app/env.js" rel="modulepreload">
+		
+		<link href="/_app/immutable/assets/Icon.DiZsXnQY.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.Bjtyk7Oz.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+			<script>
+				{
+					__sveltekit_5fl7ci = {
+						base: "",
+						env: null
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/env.js").then(({ env }) => {
+						__sveltekit_5fl7ci.env = env;
+
+						Promise.all([
+							import("/_app/immutable/entry/start.CwwkD3P2.js"),
+							import("/_app/immutable/entry/app.royiER3F.js")
+						]).then(([kit, app]) => {
+							kit.start(app, element);
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
