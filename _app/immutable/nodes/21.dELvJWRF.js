@@ -1,0 +1,1 @@
+import"../chunks/DaBVKRqo.js";import{p as t,u as a,a as o,e as r,$ as s}from"../chunks/CWw3TjEr.js";import{h as i}from"../chunks/C6fiZ-FG.js";import{g as p}from"../chunks/D2L5V5Uo.js";function d(m,e){t(e,!0),a(()=>{p("/admin/guild?tab=skills",{replaceState:!0})}),i("1jhsesf",n=>{r(()=>{s.title="Guild · Admin · The Fin AI"})}),o()}export{d as component};

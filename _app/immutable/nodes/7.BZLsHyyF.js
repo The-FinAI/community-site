@@ -1,0 +1,1 @@
+import"../chunks/DaBVKRqo.js";import{p as t,u as a,a as o,e as r,$ as p}from"../chunks/CWw3TjEr.js";import{h as i}from"../chunks/C6fiZ-FG.js";import{g as n}from"../chunks/D2L5V5Uo.js";function $(s,e){t(e,!0),a(()=>{n("/admin/review",{replaceState:!0})}),i("157jwbn",m=>{r(()=>{p.title="Unit applications · The Fin AI"})}),o()}export{$ as component};

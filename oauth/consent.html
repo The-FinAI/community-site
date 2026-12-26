@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Fin AI · Community</title>
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <script>
+      // / is the market. A visitor with no session on this browser goes to the sign-in page before anything loads;
+      // one with a session sees the frame of the page at once (html[data-in], used in app.css).
+      (function () {
+        var p = location.pathname, s = location.search, h = location.hash, key = '', mock = '' === '1';
+        try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token$/.test(localStorage.key(i))) key = localStorage.key(i); } catch (e) { key = '?'; }   // no storage: the layout decides
+        // a sign-in link carries its answer in the hash or the query: supabase-js reads it on the page it lands on
+        var answer = h.length > 1 || /[?&](code|error|error_code|token_hash)=/.test(s);
+        if (!mock && !key && !answer && (p === '/' || p === '/market')) {
+          // a project link from an author email survives the sign-in, as in the root layout
+          try { if (p === '/market' && /[?&]p=/.test(s)) sessionStorage.setItem('returnTo', p + s); } catch (e) {}
+          location.replace('/login');
+          return;
+        }
+        if (p === '/') history.replaceState(null, '', '/market' + s + h);
+        if (/^\/(join|login)$/.test(p) && /[?&](token|invited)=/.test(s)) document.documentElement.setAttribute('data-wait', '');
+        if (mock || (key && key !== '?')) document.documentElement.setAttribute('data-in', '');
+      })();
+      // A button is on the page before the scripts that answer it: keep the last press, and the layout does it when they are in.
+      (function () {
+        window.__early = { button: null, stop: function () { document.removeEventListener('click', hold, true); } };
+        function hold(e) { var b = e.target.closest && e.target.closest('button'); if (b) { e.preventDefault(); window.__early.button = b; } }
+        document.addEventListener('click', hold, true);
+      })();
+      // No-FOUC theme: apply saved theme before first paint (default light · editorial).
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      // Skin: the Apple skin is the default since 2026-12-17 (redesign step 10).
+      // ?skin=classic (or ink / swiss / apple) sticks for this browser; ?skin=default clears it.
+      try {
+        var q = new URLSearchParams(location.search).get('skin');
+        if (q !== null) { if (q === 'classic' || q === 'ink' || q === 'swiss' || q === 'apple') localStorage.setItem('skin', q); else localStorage.removeItem('skin'); }
+        var sk = localStorage.getItem('skin') || 'apple';
+        if (sk === 'ink' || sk === 'swiss' || sk === 'apple') document.documentElement.setAttribute('data-skin', sk);
+      } catch (e) {}
+      // Apply saved locale to <html lang> before first paint so i18n picks it up.
+      try {
+        var lc = localStorage.getItem('locale');
+        if (lc !== 'en' && lc !== 'zh' && lc !== 'ja' && lc !== 'fr') {
+          var n = (navigator.language || 'en').toLowerCase();
+          lc = n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : n.indexOf('fr') === 0 ? 'fr' : 'en';
+        }
+        document.documentElement.setAttribute('lang', lc);
+        var words = {"zh":"/_app/immutable/chunks/B1grulNJ.js","ja":"/_app/immutable/chunks/DizoRoDi.js","fr":"/_app/immutable/chunks/BUOvoglM.js"}[lc];   // filled in by svelte.config.js
+        if (words) { var ln = document.createElement('link'); ln.rel = 'modulepreload'; ln.href = words; document.head.appendChild(ln); }
+      } catch (e) {
+        document.documentElement.setAttribute('lang', 'en');
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- JetBrains Mono for figures and code only: text never waits for it (and Google Fonts does not answer everywhere) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet" media="print" onload="this.media='all'"
+    />
+    <link href="../_app/immutable/entry/start.Bq15ClCq.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D2L5V5Uo.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CWw3TjEr.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cvdr9cFR.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C2r6JlUq.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DEXtw6b_.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B0XwC4Ot.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.DFd82qK5.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D0ctCnBx.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DdfPga3y.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DqaAaN2S.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DaBVKRqo.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/rZBjGfGN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Dj5Q8lCK.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BelyJSGa.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.CshkcYpr.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Dbd_Y0_z.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/7OKEzXjf.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/SgVc6J65.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DhQxf-PI.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/MeykDB2A.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B6LbBeWQ.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CFmbRzVh.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BwD3ls2Q.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CtPrmn2w.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cn3wcwRe.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C1I0uEhu.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/qQ3HkSIA.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B8WScZ4A.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/0gE1g3jn.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D40a8lJV.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B3sYI3JC.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BYkbL1YW.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BlJ435I-.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/32.Cm299alU.js" rel="modulepreload">
+		
+		<link href="../_app/immutable/assets/Skeleton.BGjA6Nao.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Icon.DiZsXnQY.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/WhatsNew.BG0jyYq4.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/0.CGrxSH3M.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/32.BHwe1yhY.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[-1--><!--]--> <div class="app-shell svelte-12qhfyh ap framed"><!--[0--><nav class="ap-side svelte-segu6k" aria-label="Places"><a class="ap-brand svelte-segu6k" href="/market"><img src="/logo-64.png" alt="" width="26" height="26" class="svelte-segu6k"/>The Fin AI</a> <!--[--><a class="ap-place svelte-segu6k" href="/market" data-place="explore"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="svelte-segu6k"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z"></path></svg> <span>Explore</span></a><a class="ap-place svelte-segu6k" href="/market?place=work" data-place="work"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="svelte-segu6k"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg> <span>My Work</span></a><a class="ap-place svelte-segu6k" href="/market?place=meetings" data-place="meetings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="svelte-segu6k"><path d="M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3 10h18M8 3v4M16 3v4"></path></svg> <span>Meetings</span></a><a class="ap-place svelte-segu6k" href="/market?place=people" data-place="people"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="svelte-segu6k"><path d="M9 4.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 5a3 3 0 010 6M18 14.6c1.8.6 3 2.4 3.5 5.4"></path></svg> <span>People</span></a><!--]--> <span class="ap-sp svelte-segu6k"></span> <div class="ap-acct svelte-segu6k"><button class="ap-me svelte-segu6k" aria-haspopup="menu" aria-expanded="false"><span class="ap-av svelte-segu6k">·</span> <span class="ap-nm svelte-segu6k">Account</span></button> <!--[-1--><!--]--></div></nav> <nav class="ap-tabs svelte-segu6k" aria-label="Places"><!--[--><a href="/market" class="svelte-segu6k"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" class="svelte-segu6k"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z"></path></svg> <span>Explore</span></a><a href="/market?place=work" class="svelte-segu6k"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" class="svelte-segu6k"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg> <span>My Work</span></a><a href="/market?place=meetings" class="svelte-segu6k"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" class="svelte-segu6k"><path d="M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3 10h18M8 3v4M16 3v4"></path></svg> <span>Meetings</span></a><a href="/market?place=people" class="svelte-segu6k"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" class="svelte-segu6k"><path d="M9 4.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 5a3 3 0 010 6M18 14.6c1.8.6 3 2.4 3.5 5.4"></path></svg> <span>People</span></a><!--]--></nav><!--]--> <header class="mk-head svelte-12qhfyh"><a href="/market" class="mk-brand svelte-12qhfyh">The Fin AI</a> <span class="mk-utils svelte-12qhfyh"><button class="lang-toggle svelte-12qhfyh">中文</button> <!--[-1--><!--]--></span></header> <div class="main-col svelte-12qhfyh"><main class="container"><!--[-1--><!--]--> <!--[1--><div class="sk svelte-12tpkvr" role="status"><span class="sk-say svelte-12tpkvr">Loading…</span> <i class="sk-h svelte-12tpkvr"></i> <div class="sk-row svelte-12tpkvr"><!--[--><i class="sk-card svelte-12tpkvr"></i><i class="sk-card svelte-12tpkvr"></i><i class="sk-card svelte-12tpkvr"></i><!--]--></div> <!--[--><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><!--]--></div><!--]--></main></div> <div class="toaster svelte-njqo2s" aria-live="polite"><!--[--><!--]--></div><!----> <!--[-1--><!--]--><!----> <button class="ri-fab svelte-45877j" data-report-issue="" aria-haspopup="dialog"><span class="ri-q svelte-45877j" aria-hidden="true">?</span>Problem?</button> <!--[-1--><!--]--><!----> <!--[-1--><!--]--></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1lx3m0i = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.Bq15ClCq.js"),
+						import("../_app/immutable/entry/app.DFd82qK5.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 32],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    <script>(function (w) {
+      if (!w) return;
+      var n, i = document.createTreeWalker(document.body, 5), swap = function (s) { var k = s.trim(); return w[k] ? s.replace(k, function () { return w[k]; }) : s; };
+      while ((n = i.nextNode())) if (n.nodeType === 3) { if (w[n.data.trim()]) n.data = swap(n.data); }
+        else ['placeholder', 'aria-label'].forEach(function (a) { var v = n.getAttribute(a); if (v && w[v]) n.setAttribute(a, w[v]); });
+    })({"zh":{"Explore":"广场","My Work":"我的工作","Meetings":"会议","People":"成员","Account":"账户","Loading…":"加载中…","Problem?":"遇到问题？","Places":"位置"},"ja":{"Explore":"探す","My Work":"自分の仕事","Meetings":"会議","People":"メンバー","Account":"アカウント","Loading…":"読み込み中…","Places":"場所"},"fr":{"Explore":"Explorer","My Work":"Mon travail","Meetings":"Réunions","People":"Personnes","Account":"Compte","Loading…":"Chargement…","Places":"Lieux"}}[document.documentElement.lang]);</script>
+  </body>
+</html>

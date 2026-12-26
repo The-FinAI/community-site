@@ -1,0 +1,1 @@
+import{e as s,w as c}from"./CWw3TjEr.js";function i(r,n,t){s(()=>{var o=c(()=>n(r,t==null?void 0:t())||{});if(o!=null&&o.destroy)return()=>o.destroy()})}function d(r){return document.body.appendChild(r),{destroy:()=>r.remove()}}export{i as a,d as p};

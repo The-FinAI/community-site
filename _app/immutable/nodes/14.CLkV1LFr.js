@@ -1,0 +1,1 @@
+import"../chunks/DaBVKRqo.js";import{p as t,u as o,a,e as s,$ as r}from"../chunks/CWw3TjEr.js";import{h as n}from"../chunks/C6fiZ-FG.js";import{g as p}from"../chunks/D2L5V5Uo.js";function $(c,e){t(e,!0),o(()=>{p("/admin/access?tab=positions",{replaceState:!0})}),n("1wtn3gn",i=>{s(()=>{r.title="Access · Admin · The Fin AI"})}),a()}export{$ as component};

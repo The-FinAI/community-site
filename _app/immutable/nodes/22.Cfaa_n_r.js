@@ -1,0 +1,1 @@
+import"../chunks/DaBVKRqo.js";import{p as o,u as t,a,e as r,$ as m}from"../chunks/CWw3TjEr.js";import{h as p}from"../chunks/C6fiZ-FG.js";import{g as n}from"../chunks/D2L5V5Uo.js";function $(c,e){o(e,!0),t(()=>{n("/market?place=fund",{replaceState:!0})}),p("io3fim",f=>{r(()=>{m.title="Economy · Admin · The Fin AI"})}),a()}export{$ as component};

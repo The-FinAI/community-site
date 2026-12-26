@@ -1,0 +1,1 @@
+import"../chunks/DaBVKRqo.js";import{p as o,u as t,a,e as r,$ as m}from"../chunks/CWw3TjEr.js";import{h as p}from"../chunks/C6fiZ-FG.js";import{g as n}from"../chunks/D2L5V5Uo.js";function $(s,e){o(e,!0),t(()=>{n("/admin/economy?tab=types",{replaceState:!0})}),p("10efgz9",c=>{r(()=>{m.title="Economy · Admin · The Fin AI"})}),a()}export{$ as component};

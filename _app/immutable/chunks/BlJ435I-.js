@@ -1,0 +1,1 @@
+const o=typeof document>"u"||document.documentElement.getAttribute("data-skin")==="apple",n=["explore","work","meetings","people","settings","tiers","fund"];function p(t){if(typeof document>"u")return"explore";const e=t.searchParams.get("place");return e&&n.includes(e)?e:"explore"}export{o as a,p};
