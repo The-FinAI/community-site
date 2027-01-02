@@ -1,0 +1,1 @@
+const n=e=>e==="zh"?"zh-CN":e==="en"?void 0:e,o=(e,t)=>Math.abs(Date.parse(e+"T00:00:00Z")-Date.parse(t+"T00:00:00Z"))/864e5,d=(e,t)=>{const a=new Date(e+"T12:00:00Z"),s=()=>a.toISOString().slice(0,10);do a.setUTCDate(a.getUTCDate()+14);while(s()<t);return s()},c=(e,t)=>!e.endedAt&&o(e.heldOn,t)<=1;export{o as a,d as b,n as d,c as o};

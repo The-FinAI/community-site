@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Fin AI · Community</title>
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <script>
+      // / is My Work, in the market. A visitor with no session on this browser goes to the sign-in page before anything loads;
+      // one with a session sees the frame of the page at once (html[data-in], used in app.css).
+      (function () {
+        var p = location.pathname, s = location.search, h = location.hash, key = '', mock = '' === '1';
+        try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token$/.test(localStorage.key(i))) key = localStorage.key(i); } catch (e) { key = '?'; }   // no storage: the layout decides
+        // a sign-in link carries its answer in the hash or the query: supabase-js reads it on the page it lands on
+        var answer = h.length > 1 || /[?&](code|error|error_code|token_hash)=/.test(s);
+        if (!mock && !key && !answer && (p === '/' || p === '/market')) {
+          // a project link from an author email survives the sign-in, as in the root layout
+          try { if (p === '/market' && /[?&]p=/.test(s)) sessionStorage.setItem('returnTo', p + s); } catch (e) {}
+          location.replace('/login');
+          return;
+        }
+        // it opens on My Work, as src/routes/+page.ts says; so does a bare /market, the address in old bookmarks:
+        // Explore's own address is /market?place=explore
+        if (p === '/' || (p === '/market' && !s)) {
+          history.replaceState(null, '', '/market' + (!/[?&]place=/.test(s) ? (s ? s + '&' : '?') + 'place=work' : s) + h);
+        }
+        if (/^\/(join|login)$/.test(p) && /[?&](token|invited)=/.test(s)) document.documentElement.setAttribute('data-wait', '');
+        if (mock || (key && key !== '?')) document.documentElement.setAttribute('data-in', '');
+      })();
+      // A button is on the page before the scripts that answer it: keep the last press, and the layout does it when they are in.
+      (function () {
+        window.__early = { button: null, stop: function () { document.removeEventListener('click', hold, true); } };
+        function hold(e) { var b = e.target.closest && e.target.closest('button'); if (b) { e.preventDefault(); window.__early.button = b; } }
+        document.addEventListener('click', hold, true);
+      })();
+      // No-FOUC theme: apply saved theme before first paint (default light · editorial).
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      // Apply saved locale to <html lang> before first paint so i18n picks it up.
+      try {
+        var lc = localStorage.getItem('locale');
+        if (lc !== 'en' && lc !== 'zh' && lc !== 'ja' && lc !== 'fr') {
+          var n = (navigator.language || 'en').toLowerCase();
+          lc = n.indexOf('zh') === 0 ? 'zh' : n.indexOf('ja') === 0 ? 'ja' : n.indexOf('fr') === 0 ? 'fr' : 'en';
+        }
+        document.documentElement.setAttribute('lang', lc);
+        var words = {"zh":"/_app/immutable/chunks/BUgUOJ-O.js","ja":"/_app/immutable/chunks/CP3smnuW.js","fr":"/_app/immutable/chunks/BuTKtU_o.js"}[lc];   // filled in by svelte.config.js
+        if (words) { var ln = document.createElement('link'); ln.rel = 'modulepreload'; ln.href = words; document.head.appendChild(ln); }
+      } catch (e) {
+        document.documentElement.setAttribute('lang', 'en');
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- JetBrains Mono for figures and code only: text never waits for it (and Google Fonts does not answer everywhere) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet" media="print" onload="this.media='all'"
+    />
+    <link href="../_app/immutable/entry/start.DAyChnPW.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/iRJODwsI.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DnRq4cfo.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/dwm7EwqY.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BQKF5iM8.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/-UyI9lYi.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C20lGXgF.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B0XwC4Ot.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.C0ehsmPv.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D5pB4wt6.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BKWRfc2a.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CkbUe0rW.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DeLpZ0eb.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/sTrvtVzr.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.D969Eyoe.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/f_2_Tur4.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CAiv90Mh.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DE5bl0li.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/sBOPHmFb.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Du_S1Ud9.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/VQZ2cTJc.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DUjHX_Ve.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CQyZ90iL.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C4rKMvGp.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CkjDzDf2.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CfkplF3A.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/onpVAVRg.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BAMYkd8m.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C0kjLBEh.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Bo4hbyqu.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CvOl6mXT.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CRLOrnnX.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Q6teuOaE.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/IuaUba-y.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D5XvFMqF.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CQlBsczf.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/2.vpbEnY3J.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/15.C6vgAzGO.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DZ40JwGE.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D4pcGvc1.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C3almDMz.js" rel="modulepreload">
+		
+		<link href="../_app/immutable/assets/Sheet.BNI3LI9u.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Icon.DiZsXnQY.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/WhatsNew.Da0WDB6B.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Skeleton.BGjA6Nao.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/0.CCDHIyUA.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/2.DzHWHfIA.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/AdminConsole.wlxMI3i6.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/LookupEditor.DI5OFOrA.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/15.CFRebRlr.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[-1--><!--]--> <div class="app-shell svelte-12qhfyh ap framed"><!--[0--><nav class="ap-side svelte-segu6k" aria-label="Places"><a class="ap-brand svelte-segu6k" href="/market?place=work"><img src="/logo-64.png" alt="" width="26" height="26" class="svelte-segu6k"/>The Fin AI</a> <button class="ap-find svelte-segu6k" aria-keyshortcuts="Meta+K Control+K" data-find-open=""><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" class="svelte-segu6k"><path d="M10.5 4a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM15.5 15.5L20 20"></path></svg> <span class="svelte-segu6k">Find or do</span><kbd class="svelte-segu6k">⌘K</kbd></button> <!--[--><a class="ap-place svelte-segu6k" href="/market?place=work" data-place="work"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="svelte-segu6k"><path d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM7.5 9.5l1.3 1.3 2.2-2.4M13.5 9.5h3.5M7.5 15l1.3 1.3 2.2-2.4M13.5 15h3.5"></path></svg> <span>My Work</span></a><a class="ap-place svelte-segu6k" href="/market?place=explore" data-place="explore"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="svelte-segu6k"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg> <span>Plaza</span></a><!--]--> <span class="ap-sp svelte-segu6k"></span> <div class="ap-acct svelte-segu6k"><button class="ap-me svelte-segu6k" aria-haspopup="menu" aria-expanded="false"><span class="ap-av svelte-segu6k">·</span> <span class="ap-nm svelte-segu6k">Account</span></button> <!--[-1--><!--]--></div></nav> <nav class="ap-tabs svelte-segu6k" aria-label="Places"><!--[--><a href="/market?place=work" class="svelte-segu6k"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" class="svelte-segu6k"><path d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM7.5 9.5l1.3 1.3 2.2-2.4M13.5 9.5h3.5M7.5 15l1.3 1.3 2.2-2.4M13.5 15h3.5"></path></svg> <span>My Work</span></a><a href="/market?place=explore" class="svelte-segu6k"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" class="svelte-segu6k"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg> <span>Plaza</span></a><!--]--></nav><!--]--> <header class="mk-head svelte-12qhfyh"><a href="/market?place=work" class="mk-brand svelte-12qhfyh">The Fin AI</a> <span class="mk-utils svelte-12qhfyh"><!--[-1--><!--]--> <button class="lang-toggle svelte-12qhfyh">中文</button> <!--[-1--><!--]--></span></header> <div class="main-col svelte-12qhfyh"><main class="container svelte-12qhfyh"><!--[-1--><!--]--> <!--[1--><div class="sk svelte-12tpkvr" role="status"><span class="sk-say svelte-12tpkvr">Loading…</span> <i class="sk-h svelte-12tpkvr"></i> <div class="sk-row svelte-12tpkvr"><!--[--><i class="sk-card svelte-12tpkvr"></i><i class="sk-card svelte-12tpkvr"></i><i class="sk-card svelte-12tpkvr"></i><!--]--></div> <!--[--><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><i class="sk-line svelte-12tpkvr"></i><!--]--></div><!--]--></main></div> <div class="ui-toasts toaster svelte-njqo2s" aria-live="polite"><!--[--><!--]--></div><!----> <!--[-1--><!--]--><!----> <button class="ri-fab svelte-45877j" data-report-issue="" aria-haspopup="dialog"><span class="ri-q svelte-45877j" aria-hidden="true">?</span>Problem?</button> <!--[-1--><!--]--><!----> <!--[-1--><!--]--> <!--[-1--><!--]--></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1j4r3oe = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.DAyChnPW.js"),
+						import("../_app/immutable/entry/app.C0ehsmPv.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 2, 15],
+							data: [null,null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+    <script>(function (w) {
+      if (!w) return;
+      var n, i = document.createTreeWalker(document.body, 5), swap = function (s) { var k = s.trim(); return w[k] ? s.replace(k, function () { return w[k]; }) : s; };
+      while ((n = i.nextNode())) if (n.nodeType === 3) { if (w[n.data.trim()]) n.data = swap(n.data); }
+        else ['placeholder', 'aria-label'].forEach(function (a) { var v = n.getAttribute(a); if (v && w[v]) n.setAttribute(a, w[v]); });
+    })({"zh":{"Find or do":"搜索或办事","My Work":"我的工作","Plaza":"广场","Account":"账户","Loading…":"加载中…","Problem?":"遇到问题？","Places":"位置"},"ja":{"My Work":"自分の仕事","Account":"アカウント","Loading…":"読み込み中…","Places":"場所"},"fr":{"My Work":"Mon travail","Account":"Compte","Loading…":"Chargement…","Places":"Lieux"}}[document.documentElement.lang]);</script>
+  </body>
+</html>

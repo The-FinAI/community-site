@@ -1,0 +1,1 @@
+import"../chunks/BKWRfc2a.js";import{p as t,u as o,a,e as r,$ as p}from"../chunks/dwm7EwqY.js";import{h as s}from"../chunks/DZ40JwGE.js";import{g as m}from"../chunks/iRJODwsI.js";function $(n,e){t(e,!0),o(()=>{m("/admin/projects?tab=venues",{replaceState:!0})}),s("1vd5g2t",c=>{r(()=>{p.title="Projects · Admin · The Fin AI"})}),a()}export{$ as component};

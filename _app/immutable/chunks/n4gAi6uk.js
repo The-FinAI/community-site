@@ -1,0 +1,1 @@
+function o(a,s){const e=typeof BroadcastChannel>"u"?null:new BroadcastChannel("talk:"+a);return e&&(e.onmessage=n=>s(n.data)),{say:n=>e==null?void 0:e.postMessage(n),close:()=>e==null?void 0:e.close()}}export{o as l};
